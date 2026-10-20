@@ -14,7 +14,7 @@ export interface Serie {
   primaryColor?: string
   secondaryColor?: string
   accentColor?: string
-  gaId?: string
+  umamiId?: string
   links?: SerieLink[]
   // Données de l'API
   status?: "ACTIVE" | "INACTIVE"

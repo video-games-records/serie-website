@@ -37,8 +37,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBaseUrl: process.env.API_BASE_URL || 'http://backoffice.vgr.local/api',
-      googleAnalyticsId: process.env.GOOGLE_ANALYTICS_ID,
       googleAdsenseId: process.env.GOOGLE_ADSENSE_ID,
+      umamiScriptUrl: process.env.UMAMI_SCRIPT_URL || 'https://analytics.vgr-magicbart.com/script.js',
       nuxtEnv: process.env.NUXT_ENV || 'development'
     }
   },

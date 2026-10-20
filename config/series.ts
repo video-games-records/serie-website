@@ -21,7 +21,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#1B4620',
         secondaryColor: '#FFD700',
         accentColor: '#000000',
-        gaId: 'G-TDRF5XQYD7',
+        umamiId: 'd8e8e0dc-4b81-42e8-acdf-f0e2ecd8dd43',
     },
     'mario-kart': {
         id: 2,
@@ -31,7 +31,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#E60012',
         secondaryColor: '#FFCC00',
         accentColor: '#1F1F1F',
-        gaId: 'G-9SVTJ57TD2',
+        umamiId: 'cf88a5ce-8fd8-4fb0-93ae-c5dea638a8ce',
     },
     'super-smash-bros': {
         id: 3,
@@ -41,7 +41,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#FF6B00',
         secondaryColor: '#0066FF',
         accentColor: '#FFD700',
-        gaId: 'G-TQ2PXLKVDD',
+        umamiId: '41b8e881-71d0-410d-9b38-ddd988572673',
     },
     'trackmania': {
         id: 7,
@@ -51,7 +51,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#FF4500',
         secondaryColor: '#32CD32',
         accentColor: '#FFFFFF',
-        gaId: 'G-M3G4JKKCQD',
+        umamiId: '98afcc43-2d59-445d-b2cc-68f322e0a467',
     },
     'trials': {
         id: 12,
@@ -61,7 +61,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#8B0000',
         secondaryColor: '#FF4500',
         accentColor: '#FFD700',
-        gaId: 'G-FXE638VR5W',
+        umamiId: 'a41bcfb9-ee9f-4685-b2d0-e2d8406529bb',
     },
     'mario-sonic-olympic': {
         id: 16,
@@ -71,7 +71,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#0080FF',
         secondaryColor: '#FFD700',
         accentColor: '#FF1493',
-        gaId: 'G-4MFSESL02H',
+        umamiId: 'efaa5be1-747c-4724-9560-ff74fed06044',
         links: [
             {
                 name: 'Discord Community',
@@ -88,7 +88,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#1E3A8A',
         secondaryColor: '#DC2626',
         accentColor: '#F59E0B',
-        gaId: 'G-52XH0KFDDC',
+        umamiId: '9b5baf8a-49a0-40a4-b692-30e1277561fd',
     },
     'burnout': {
         id: 36,
@@ -98,7 +98,7 @@ export const SERIES_CONFIG: Record<string, Serie> = {
         primaryColor: '#FF6600',
         secondaryColor: '#000000',
         accentColor: '#FFFF00',
-        gaId: 'G-9Q4EFF7VP4',
+        umamiId: '38258d91-e09e-4b07-9c32-8c9ea61ce2ad',
         links: [
             {
                 name: 'Discord Community',
