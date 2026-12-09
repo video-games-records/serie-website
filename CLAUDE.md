@@ -102,3 +102,11 @@ assets/
 - **Auto-Import**: No need to manually import components, composables, or utils from `app/` directories
 - **Types**: Import types from `@/types/` or relative paths
 - **Teams**: This project does NOT manage teams (removed from all types and UI)
+
+## Workflow feature
+
+Rules read by the global `/start-feature` and `/continue-feature` skills (local tracking file `.claude/feature-status/<name>.md`, never committed).
+
+- **Git**: allowed (commit, push…), but always ask for confirmation before running a command that changes state.
+- **Schema**: none (Nuxt front-end, data comes from the API).
+- **Quality**: `npm run lint` and `npm run typecheck` at the end of the session; fix every error before finishing.
