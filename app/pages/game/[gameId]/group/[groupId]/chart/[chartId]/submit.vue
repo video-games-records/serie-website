@@ -136,7 +136,7 @@ const handleSubmissionSuccess = () => {
   // Show success message briefly, then redirect
   setTimeout(() => {
     router.push({
-      name: 'game-gameId-group-groupId-chart-chartId-index',
+      name: 'game-gameId-group-groupId-chart-chartId',
       params: {
         gameId: route.params.gameId,
         groupId: route.params.groupId,
