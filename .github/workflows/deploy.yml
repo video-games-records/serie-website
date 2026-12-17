@@ -42,7 +42,7 @@ jobs:
         run: |
           eval $(ssh-agent)
           ssh-add ~/.ssh/id_ed25519
-          rsync -rav --quiet --exclude='.env' --exclude='node_modules' \
+          rsync -rav --quiet --exclude='.env' \
             -e "ssh -p ${{ secrets.SSH_PORT }} -o ServerAliveInterval=60 -o ServerAliveCountMax=10" \
             .output/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
           rsync -rav --quiet \
