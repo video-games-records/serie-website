@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Game } from '@types/game'
+import type { Game } from '~/types/game'
 
 const route = useRoute()
 

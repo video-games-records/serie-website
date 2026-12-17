@@ -70,11 +70,12 @@
   </div>
 </template>
 
-<script setup>
-import { useSerieStore } from '@stores/serieStore'
+<script setup lang="ts">
+import { useSerieStore } from '~/stores/serieStore'
+import type { Serie } from '~/types/serie'
 
 const serieStore = useSerieStore()
-const currentSerie = useState('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
+const currentSerie = useState<Serie>('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
 
 // Auth
 const { user, isAuthenticated, logout } = useAuth()
@@ -96,7 +97,7 @@ async function handleLogout() {
 // Détection côté serveur
 if (import.meta.server) {
   const host = useRequestHeaders()['host'] || ''
-  const { getSerieFromHostname } = await import('@config/series')
+  const { getSerieFromHostname } = await import('~~/config/series')
   const detectedSerie = getSerieFromHostname(host)
   
   if (detectedSerie) {
@@ -112,7 +113,7 @@ onMounted(async () => {
   
   // Si pas encore détectée côté client, la détecter
   if (!currentSerie.value || currentSerie.value.id === 2) { // 2 = fallback Mario Kart
-    const { getSerieFromHostname } = await import('@config/series')
+    const { getSerieFromHostname } = await import('~~/config/series')
     const detectedSerie = getSerieFromHostname(window.location.hostname)
     
     if (detectedSerie) {

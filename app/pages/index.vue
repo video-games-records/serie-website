@@ -140,12 +140,13 @@
 </template>
 
 <script setup lang="ts">
-import { useSerieStore } from '@stores/serieStore'
+import { useSerieStore } from '~/stores/serieStore'
 import { storeToRefs } from 'pinia'
+import type { Serie } from '~/types/serie'
 
 const serieStore = useSerieStore()
 const { games, serie, latestScores, isLoading, isSerieLoading, isLatestScoresLoading } = storeToRefs(serieStore)
-const currentSerie = useState('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
+const currentSerie = useState<Serie>('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
 const { t } = useI18n()
 
 // Get leaderboard for current serie using composable (reactive to serie changes)

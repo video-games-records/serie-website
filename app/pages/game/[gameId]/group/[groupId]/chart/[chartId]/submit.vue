@@ -38,7 +38,7 @@
         <div class="p-6">
           <PlayerChartList
             :charts="charts"
-            :game="gameData"
+            :game="gameData ?? undefined"
             :display-group-name="false"
             :display-platform="true"
             @submission-success="handleSubmissionSuccess"
@@ -112,13 +112,13 @@ const loadData = async () => {
     gameData.value = gameResponse
 
     // Load chart data for breadcrumb
-    const chartResponse = await $fetch(
+    const chartResponse = await $fetch<Chart>(
       `${config.public.apiBaseUrl}/charts/${chartId.value}`
     )
     chartData.value = chartResponse
 
     // Load group data for breadcrumb
-    const groupResponse = await $fetch(
+    const groupResponse = await $fetch<Group>(
       `${config.public.apiBaseUrl}/groups/${groupId.value}`
     )
     groupData.value = groupResponse

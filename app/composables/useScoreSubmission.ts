@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import type {
+  BulkUpsertResponse,
   ChartFormData,
   SubmissionResponse,
   PlayerChart,
@@ -40,7 +41,7 @@ export const useScoreSubmission = () => {
       }
 
       const config = useRuntimeConfig()
-      const response = await $fetch(`${config.public.apiBaseUrl}/player-charts/bulk-upsert`, {
+      const response = await $fetch<BulkUpsertResponse>(`${config.public.apiBaseUrl}/player-charts/bulk-upsert`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token.value}`,
@@ -101,7 +102,7 @@ export const useScoreSubmission = () => {
 
       // Appel à l'API bulk
       const config = useRuntimeConfig()
-      const result = await $fetch(`${config.public.apiBaseUrl}/player-charts/bulk-upsert`, {
+      const result = await $fetch<BulkUpsertResponse>(`${config.public.apiBaseUrl}/player-charts/bulk-upsert`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token.value}`,

@@ -115,6 +115,6 @@ export const SERIES_CONFIG: Record<string, Serie> = {
 }
 
 export function getSerieFromHostname(host: string): Serie | null {
-    const subdomain = host.split('.')[0]
-    return SERIES_CONFIG[subdomain] || SERIES_CONFIG['mario-kart']
+    const subdomain = host.split('.')[0] ?? ''
+    return SERIES_CONFIG[subdomain] || SERIES_CONFIG['mario-kart'] || null
 }

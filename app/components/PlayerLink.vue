@@ -11,10 +11,12 @@
 </template>
 
 <script setup lang="ts">
+import type { Country } from '@/types/country'
 import type { Player } from '@/types/player'
 
 interface Props {
-  player: Player
+  // Rankings only return a partial player
+  player: Pick<Player, 'id' | 'pseudo'> & { country?: Pick<Country, 'codeIso2' | 'name'> | null }
 }
 
 defineProps<Props>()

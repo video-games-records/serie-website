@@ -11,7 +11,7 @@
     
     <div v-else-if="error" class="card p-6 text-center text-red-400">
       <p>{{ $t('ranking.error') }}</p>
-      <button class="mt-2 px-4 py-2 bg-accent text-white rounded hover:bg-accent-dark" @click="refresh">
+      <button class="mt-2 px-4 py-2 bg-accent text-white rounded hover:bg-accent-dark" @click="refresh()">
         {{ $t('ranking.retry') }}
       </button>
     </div>

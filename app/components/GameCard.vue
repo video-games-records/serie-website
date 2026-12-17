@@ -4,13 +4,13 @@
     <div class="mb-4 flex justify-center">
       <img 
         :src="game.picture"
-        :alt="game.name || game.libGame"
+        :alt="game.name"
         class="w-full max-w-[198px] h-[100px] object-cover rounded-lg"
         @error="onImageError"
       >
     </div>
     
-    <h4 class="text-xl font-bold mb-2 text-accent">{{ game.name || game.libGame }}</h4>
+    <h4 class="text-xl font-bold mb-2 text-accent">{{ game.name }}</h4>
     
     <div class="space-y-2 text-sm">
       <div class="flex justify-between">
@@ -34,7 +34,7 @@
           :key="platform.id"
           class="px-2 py-1 bg-secondary text-white text-xs rounded"
         >
-          {{ platform.name || platform.libPlatform }}
+          {{ platform.name }}
         </span>
       </div>
     </div>

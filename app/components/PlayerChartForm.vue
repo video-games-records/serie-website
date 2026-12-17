@@ -32,7 +32,7 @@
               class="flex items-center space-x-1"
             >
               <input
-                v-model="formData[libIndex].parseValue[elementIndex].value"
+                v-model="formData[libIndex]!.parseValue[elementIndex]!.value"
                 type="text"
                 :placeholder="element.size > 10 ? 'MM' : '0'.repeat(Math.min(element.size, 4))"
                 :maxlength="element.size > 10 ? 10 : element.size"
@@ -154,7 +154,7 @@ const isModified = computed(() => {
 // Methods
 const getInputClasses = (size: number, libIndex: number) => {
   const lib = props.chart.libs[libIndex]
-  const isSingleInput = lib.type.parseMask.length === 1
+  const isSingleInput = lib?.type.parseMask.length === 1
   
   // For very large sizes (like 30), treat as flexible input
   if (size > 10) {

@@ -24,7 +24,7 @@ export default defineNuxtPlugin(() => {
 
       try {
         // Exécuter la requête originale
-        return await target.apply(thisArg, argArray)
+        return await target.apply(thisArg, argArray as Parameters<typeof target>)
       } catch (error: unknown) {
         const fetchError = error as FetchError
         // Si la requête échoue avec une erreur 401, essayer de rafraîchir le token
@@ -42,7 +42,7 @@ export default defineNuxtPlugin(() => {
                 }
               }
               
-              return await target.apply(thisArg, argArray)
+              return await target.apply(thisArg, argArray as Parameters<typeof target>)
             } catch (refreshError) {
               console.error('Token refresh failed after 401:', refreshError)
               logout()

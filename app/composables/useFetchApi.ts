@@ -1,6 +1,12 @@
-import type { UseFetchOptions } from '#app'
+import type { AsyncData, UseFetchOptions } from '#app'
+import type { FetchError } from 'ofetch'
 
-export function useFetchApi<T>(url: string, options: UseFetchOptions<T> = {}) {
+const toArray = <H>(hooks: H | H[] | undefined): H[] => {
+  if (!hooks) return []
+  return Array.isArray(hooks) ? hooks : [hooks]
+}
+
+export function useFetchApi<T>(url: MaybeRefOrGetter<string>, options: UseFetchOptions<T> = {}) {
   const config = useRuntimeConfig()
   const { token, willTokenExpireSoon, refreshAuthToken, logout } = useAuth()
 
@@ -17,52 +23,44 @@ export function useFetchApi<T>(url: string, options: UseFetchOptions<T> = {}) {
     }
   }
 
-  return useLazyFetch<T>(url, {
+  const mergedOptions: UseFetchOptions<T> = {
     baseURL: config.public.apiBaseUrl,
     ...options,
-    async onRequest({ options: requestOptions }) {
-      // Refresh token if needed before request
-      await refreshTokenIfNeeded()
+    onRequest: [
+      async ({ options: requestOptions }) => {
+        // Refresh token if needed before request
+        await refreshTokenIfNeeded()
 
-      // Prepare headers
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-        ...requestOptions.headers as Record<string, string>
-      }
-
-      // Add Authorization header if we have a token
-      if (token.value) {
-        headers.Authorization = `Bearer ${token.value}`
-      }
-
-      requestOptions.headers = headers
-
-      // Call user's onRequest hook if provided
-      if (options.onRequest) {
-        if (typeof options.onRequest === 'function') {
-          await options.onRequest({ options: requestOptions })
+        if (!requestOptions.headers.has('Content-Type')) {
+          requestOptions.headers.set('Content-Type', 'application/json')
         }
-      }
-    },
-    async onResponseError({ response }) {
-      // Handle 401 responses by refreshing token and retrying
-      if (response.status === 401 && token.value) {
-        try {
-          await refreshAuthToken()
-          // The retry will be handled automatically by the useLazyFetch refresh mechanism
-        } catch (error) {
-          console.error('Token refresh failed on 401:', error)
-          logout()
-          throw error
-        }
-      }
 
-      // Call user's onResponseError hook if provided
-      if (options.onResponseError) {
-        if (typeof options.onResponseError === 'function') {
-          await options.onResponseError({ response })
+        // Add Authorization header if we have a token
+        if (token.value) {
+          requestOptions.headers.set('Authorization', `Bearer ${token.value}`)
         }
-      }
-    },
-  })
+      },
+      // Then the hooks provided by the caller
+      ...toArray(options.onRequest),
+    ],
+    onResponseError: [
+      async ({ response }) => {
+        // Handle 401 responses by refreshing token and retrying
+        if (response.status === 401 && token.value) {
+          try {
+            await refreshAuthToken()
+            // The retry will be handled automatically by the useLazyFetch refresh mechanism
+          } catch (error) {
+            console.error('Token refresh failed on 401:', error)
+            logout()
+            throw error
+          }
+        }
+      },
+      ...toArray(options.onResponseError),
+    ],
+  }
+
+  // useLazyFetch cannot resolve its return type from an unbound generic: state it explicitly
+  return useLazyFetch(url, mergedOptions as UseFetchOptions<unknown>) as AsyncData<T | undefined, FetchError | undefined>
 }

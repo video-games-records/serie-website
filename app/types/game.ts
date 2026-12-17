@@ -1,4 +1,5 @@
 import type { Platform } from './platform'
+import type { Serie } from './serie'
 
 export interface Game {
   "@id": string
@@ -17,4 +18,5 @@ export interface Game {
   lastUpdate: string | null
   name: string
   releaseDate: string | null
+  serie?: Pick<Serie, 'id' | 'name'> | null
 }

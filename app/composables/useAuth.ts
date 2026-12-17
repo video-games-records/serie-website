@@ -88,7 +88,7 @@ export const useAuth = () => {
         if (!tokenCookie.value) return true
 
         try {
-            const payload = JSON.parse(atob(tokenCookie.value.split('.')[1]))
+            const payload = JSON.parse(atob(tokenCookie.value.split('.')[1] ?? ''))
             const currentTime = Math.floor(Date.now() / 1000)
             return payload.exp <= currentTime
         } catch {
@@ -100,7 +100,7 @@ export const useAuth = () => {
         if (!tokenCookie.value) return true
 
         try {
-            const payload = JSON.parse(atob(tokenCookie.value.split('.')[1]))
+            const payload = JSON.parse(atob(tokenCookie.value.split('.')[1] ?? ''))
             const currentTime = Math.floor(Date.now() / 1000)
             const thresholdSeconds = thresholdMinutes * 60
             return payload.exp <= (currentTime + thresholdSeconds)

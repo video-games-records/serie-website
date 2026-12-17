@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GroupsApiResponse, Game  } from '@types'
+import type { GroupsApiResponse, Game } from '~/types'
 
 const route = useRoute()
 

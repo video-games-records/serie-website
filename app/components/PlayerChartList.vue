@@ -73,7 +73,6 @@ import type {
   PlayerChart
 } from '~/types/score-submission'
 import type { Game } from '~/types/game'
-import type { ComputedRef } from 'vue'
 
 const { t } = useI18n()
 
@@ -97,10 +96,11 @@ const emit = defineEmits<{
   'reload-data': []
 }>()
 
+// Refs exposed by PlayerChartForm are unwrapped when read from the parent
 interface PlayerChartFormRef {
   submit: () => Promise<void>
-  isModified: ComputedRef<boolean>
-  isSubmitting: ComputedRef<boolean>
+  isModified: boolean
+  isSubmitting: boolean
   chart: ChartFormData
   resetForm: () => void
 }
@@ -118,9 +118,9 @@ const chartsUpdated = ref(0)
 const chartsToUpdate = computed(() => modifiedCharts.value.size)
 
 // Methods
-const setChartRef = (el: PlayerChartFormRef | null, index: number) => {
+const setChartRef = (el: unknown, index: number) => {
   if (el) {
-    chartRefs.value[index] = el
+    chartRefs.value[index] = el as PlayerChartFormRef
   }
 }
 
@@ -130,8 +130,9 @@ const handleChartChange = (index: number) => {
 
 const handleChartSubmitted = (index: number, data: PlayerChart) => {
   // Update local chart data
-  if (data) {
-    localCharts.value[index].playerChart = data
+  const localChart = localCharts.value[index]
+  if (data && localChart) {
+    localChart.playerChart = data
   }
 
   // Remove from modified charts
@@ -152,14 +153,11 @@ const submitAll = async () => {
 
   try {
     // Préparer les données pour la soumission en lot
-    const modifiedChartsData = Array.from(modifiedCharts.value).map(index => {
+    const modifiedChartsData = Array.from(modifiedCharts.value).flatMap(index => {
       const chartRef = chartRefs.value[index]
       const chartData = chartRef?.chart || localCharts.value[index]
-      
-      return {
-        chart: chartData,
-        isModified: true
-      }
+
+      return chartData ? [{ chart: chartData, isModified: true }] : []
     })
 
     // Utiliser le composable pour la soumission en lot

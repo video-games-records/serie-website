@@ -81,16 +81,18 @@ export interface FormDataResponse {
   member: ChartFormData[]
 }
 
+export interface BulkUpsertResponse {
+  message: string
+  created: number
+  updated: number
+  total: number
+  ranking_updates_dispatched: number
+}
+
 export interface SubmissionResponse {
   success: boolean
   message: string
-  data?: PlayerChart | {
-    message: string
-    created: number
-    updated: number
-    total: number
-    ranking_updates_dispatched: number
-  } | null
+  data?: PlayerChart | BulkUpsertResponse | null
   errors?: Record<string, string[]>
 }
 
