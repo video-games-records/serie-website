@@ -1,54 +1,82 @@
 name: Deploy
 
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Environment'
-        required: true
-        default: 'staging'
-        type: choice
-        options:
-          - staging
-          - production
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# Never two deployments at once: the second one waits for the first.
+concurrency:
+    group: deploy-production
+    cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy ${{ inputs.environment }}
-    runs-on: ubuntu-latest
-    environment: ${{ inputs.environment }}
-    steps:
-      - uses: actions/checkout@v4
+    quality:
+        uses: ./.github/workflows/quality.yml
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: 'npm'
+    deploy:
+        needs: [quality]
+        runs-on: ubuntu-latest
+        environment: production
+        env:
+            DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        steps:
+            - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+              with:
+                  fetch-depth: 10
+                  persist-credentials: false
 
-      - name: Install dependencies
-        run: npm ci
+            - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: npm
 
-      - name: Build
-        run: npm run build:${{ inputs.environment }}
+            - name: Install dependencies
+              run: npm ci
 
-      - name: Setup SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+            - name: Build
+              run: npm run build:production
 
-      - name: Deploy
-        run: |
-          eval $(ssh-agent)
-          ssh-add ~/.ssh/id_ed25519
-          rsync -rav --quiet --exclude='.env' \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -o ServerAliveInterval=60 -o ServerAliveCountMax=10" \
-            .output/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
-          rsync -rav --quiet \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -o ServerAliveInterval=60 -o ServerAliveCountMax=10" \
-            package.json package-lock.json \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
-          ssh -p ${{ secrets.SSH_PORT }} -o ServerAliveInterval=60 -o ServerAliveCountMax=10 \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "cd ${{ secrets.DEPLOY_PATH }} && npm ci --omit=dev && (pm2 restart vgr-serie || pm2 start ecosystem.config.cjs)"
+            - name: Setup SSH
+              env:
+                  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+                  SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+                  SSH_HOST: ${{ secrets.SSH_HOST }}
+                  SSH_PORT: ${{ secrets.SSH_PORT }}
+                  SSH_USER: ${{ secrets.SSH_USER }}
+              run: |
+                  for name in SSH_PRIVATE_KEY SSH_KNOWN_HOSTS SSH_HOST SSH_PORT SSH_USER DEPLOY_PATH; do
+                    if [ -z "${!name}" ]; then echo "Missing $name secret" >&2; exit 1; fi
+                  done
+                  mkdir -p ~/.ssh
+                  echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+                  # Pinned host key (no ssh-keyscan at deploy time, which would trust any host).
+                  echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+                  printf 'Host production\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_ed25519\n  ServerAliveInterval 60\n  ServerAliveCountMax 10\n' \
+                    "$SSH_HOST" "$SSH_PORT" "$SSH_USER" > ~/.ssh/config
+                  chmod 600 ~/.ssh/*
+
+            - name: Deploy
+              run: |
+                  rsync -az --exclude='.env' .output/ "production:$DEPLOY_PATH/"
+                  rsync -az package.json package-lock.json "production:$DEPLOY_PATH/"
+                  ssh production "cd '$DEPLOY_PATH' && npm ci --omit=dev && (pm2 restart vgr-serie || pm2 start ecosystem.config.cjs)"
+
+            # Skipped as long as the DISCORD_WEBHOOK_URL secret does not exist.
+            - name: Notify Discord
+              if: always()
+              env:
+                  STATUS: ${{ job.status }}
+                  DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+              run: |
+                  if [ -z "$DISCORD_WEBHOOK_URL" ]; then echo "No DISCORD_WEBHOOK_URL secret, skipped"; exit 0; fi
+                  if [ "$STATUS" = "success" ]; then
+                    HEADER="🚀 **Series sites deployed to production!**"
+                  else
+                    HEADER="❌ **Series sites deployment FAILED!**"
+                  fi
+                  COMMITS=$(git log -10 --pretty=format:"• \`%h\` %s")
+                  MSG=$(printf "%s\n\n**Last 10 commits:**\n%s" "$HEADER" "$COMMITS")
+                  jq -n --arg content "$MSG" '{content: $content}' \
+                    | curl -sS --fail -X POST "$DISCORD_WEBHOOK_URL" -H "Content-Type: application/json" -d @-
