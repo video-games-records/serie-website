@@ -68,7 +68,7 @@
             {{ $t('auth.no_account') }}
           </p>
           <a
-            href="https://www.videogamesrecords.net/en/register"
+            :href="registerUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center text-accent hover:text-accent-dark font-medium transition-colors"
@@ -87,6 +87,7 @@
 <script setup lang="ts">
 const { login } = useAuth()
 const router = useRouter()
+const { registerUrl } = useMainSite()
 
 // Serie management (shared state, managed by app.vue)
 const currentSerie = useState('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))

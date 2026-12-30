@@ -90,12 +90,17 @@
     "medals_bronze": "Bronze"
   },
   "meta": {
+    "player_description": "Profil de {player} sur VideoGamesRecords. Rang : {rank}, points : {points}, records : {records}",
+    "player_og_description": "Découvrez le profil de {player} avec ses statistiques, records et classements.",
+    "player_default_description": "Profil joueur VideoGamesRecords",
     "home_description": "Découvrez tous les records de {series}. Consultez les classements, temps et scores des meilleurs joueurs de la communauté.",
     "game_description": "Consultez tous les records du jeu {game}. Découvrez les groupes, records et classements des meilleurs joueurs.",
     "group_description": "Explorez les records du groupe {group} dans {game}. Consultez les classements et records de chaque épreuve.",
     "chart_description": "Classement du record {chart} dans {group} de {game}. Découvrez les meilleurs scores et temps des joueurs."
   },
   "auth": {
+    "logout": "Déconnexion",
+    "required": "Vous devez être connecté",
     "login": "Connexion",
     "login_subtitle": "Connectez-vous à votre compte VideoGamesRecords",
     "username": "Nom d'utilisateur",
@@ -113,6 +118,9 @@
     "og_description": "Page de connexion VideoGamesRecords pour"
   },
   "player": {
+    "loading_stats": "Chargement des statistiques...",
+    "website": "Site web",
+    "profile": "Profil joueur",
     "loading": "Chargement du profil...",
     "error": "Erreur lors du chargement du profil",
     "not_found": "Joueur non trouvé",
@@ -136,6 +144,12 @@
     "presentation": "Présentation",
     "collection": "Collection"
   },
+  "group": {
+    "loading": "Chargement du groupe...",
+    "error": "Erreur lors du chargement du groupe",
+    "not_found": "Groupe non trouvé",
+    "no_charts": "Aucun chart trouvé pour ce groupe"
+  },
   "chart": {
     "loading": "Chargement du chart...",
     "error": "Erreur lors du chargement du chart",
@@ -149,6 +163,7 @@
     "no_scores": "Aucun score pour ce chart",
     "not_found": "Chart non trouvé",
     "submit": {
+      "proofRequired": "Preuve obligatoire",
       "title": "Soumettre un Score",
       "pageTitle": "Soumettre un Score",
       "pageDescription": "Soumettez votre score pour ce chart",
@@ -169,6 +184,7 @@
       }
     },
     "list": {
+      "submitSuccess": "Scores soumis avec succès",
       "summary": {
         "progress": "{0} sur {1} charts modifiés",
         "submitting": "Soumission...",

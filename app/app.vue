@@ -41,21 +41,23 @@
           
           <!-- User Menu (Right) -->
           <div v-if="isAuthenticated" class="flex items-center space-x-3">
+            <LanguageSwitcher />
             <span class="text-sm">{{ user?.username }}</span>
-            <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
+            <div class="hidden sm:flex w-8 h-8 bg-gray-500 rounded-full items-center justify-center">
               <span class="text-xs font-semibold text-white">{{ getUserInitials() }}</span>
             </div>
             <button class="text-sm hover:text-gray-300" @click="handleLogout">
-              Déconnexion
+              {{ $t('auth.logout') }}
             </button>
           </div>
-          <div v-else>
+          <div v-else class="flex items-center space-x-4">
+            <LanguageSwitcher />
             <NuxtLink 
               to="/login" 
               class="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors"
             >
               <span>→</span>
-              <span>Login</span>
+              <span>{{ $t('auth.login') }}</span>
             </NuxtLink>
           </div>
         </nav>
@@ -90,6 +92,9 @@ const serieStore = useSerieStore()
 const currentSerie = useState<Serie>('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
 
 const { mainSiteUrl } = useMainSite()
+
+const { locale } = useI18n()
+useHead({ htmlAttrs: { lang: locale } })
 
 // Auth
 const { user, isAuthenticated, logout } = useAuth()

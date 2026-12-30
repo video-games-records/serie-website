@@ -75,6 +75,7 @@ import type {
 import type { Game } from '~/types/game'
 
 const { t } = useI18n()
+const { submitAllChartsBulk } = useScoreSubmission()
 
 // Props
 interface Props {
@@ -161,7 +162,6 @@ const submitAll = async () => {
     })
 
     // Utiliser le composable pour la soumission en lot
-    const { submitAllChartsBulk } = useScoreSubmission()
     const result = await submitAllChartsBulk(modifiedChartsData)
 
     globalMessage.value = result.message

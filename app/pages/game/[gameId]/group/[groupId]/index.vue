@@ -1,21 +1,21 @@
 <template>
   <NuxtLayout name="game">
     <div v-if="pending" class="text-center py-8">
-      <p>Chargement du groupe...</p>
+      <p>{{ $t('group.loading') }}</p>
     </div>
     
     <div v-else-if="error" class="text-center py-8 text-red-500">
-      <p>Erreur lors du chargement du groupe: {{ error }}</p>
+      <p>{{ $t('group.error') }}: {{ error }}</p>
     </div>
     
     <div v-else-if="group">
       <!-- Breadcrumb -->
       <div class="mb-8">
         <nav class="flex items-center gap-2 text-sm">
-          <NuxtLink to="/" class="hover:text-accent">Accueil</NuxtLink>
+          <NuxtLink to="/" class="hover:text-accent">{{ $t('common.home') }}</NuxtLink>
           <span>›</span>
           <NuxtLink :to="`/game/${gameId}`" class="hover:text-accent">
-            {{ game?.name || 'Jeu' }}
+            {{ game?.name || $t('common.game') }}
           </NuxtLink>
           <span>›</span>
           <span style="color: var(--text-color);">{{ group.name }}</span>
@@ -61,13 +61,13 @@
         </div>
         
         <div v-else class="card p-6 text-center">
-          <p class="text-lg opacity-80">Aucun chart trouvé pour ce groupe</p>
+          <p class="text-lg opacity-80">{{ $t('group.no_charts') }}</p>
         </div>
       </div>
     </div>
     
     <div v-else class="text-center py-8">
-      <p>Groupe non trouvé</p>
+      <p>{{ $t('group.not_found') }}</p>
     </div>
   </NuxtLayout>
 </template>

@@ -7,7 +7,9 @@ import type {
   ChartSubmissionData
 } from '~/types/score-submission'
 
+/** Call it from a component setup. */
 export const useScoreSubmission = () => {
+  const { t } = useI18n()
   const charts = ref<ChartFormData[]>([])
   const isLoading = ref(false)
   const isSubmitting = ref(false)
@@ -37,7 +39,7 @@ export const useScoreSubmission = () => {
       const { token } = useAuth()
 
       if (!token.value) {
-        throw new Error('Authentication required')
+        throw new Error(t('auth.required'))
       }
 
       const config = useRuntimeConfig()
@@ -54,11 +56,11 @@ export const useScoreSubmission = () => {
 
       return {
         success: true,
-        message: 'Score soumis avec succès',
+        message: t('chart.list.submitSuccess'),
         data: response,
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Une erreur est survenue'
+      const errorMessage = err instanceof Error ? err.message : t('chart.list.submitError')
       error.value = errorMessage
 
       return {
@@ -81,7 +83,7 @@ export const useScoreSubmission = () => {
       const { token } = useAuth()
       
       if (!token.value) {
-        throw new Error('Authentication required')
+        throw new Error(t('auth.required'))
       }
 
       // Filtrer les charts à soumettre
@@ -91,7 +93,7 @@ export const useScoreSubmission = () => {
       if (chartsToSubmit.length === 0) {
         return {
           success: false,
-          message: 'Aucun chart modifié à soumettre'
+          message: t('chart.list.noModifications')
         }
       }
 
@@ -115,11 +117,11 @@ export const useScoreSubmission = () => {
 
       return {
         success: true,
-        message: result.message,
+        message: t('chart.list.submitSuccess'),
         data: result
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Une erreur est survenue lors de la soumission en lot'
+      const errorMessage = err instanceof Error ? err.message : t('chart.list.submitError')
       error.value = errorMessage
 
       return {

@@ -2,7 +2,7 @@
   <div class="container mx-auto px-3 md:px-6 pb-12">
     <!-- Games List -->
     <section class="mb-12">
-      <h3 class="text-3xl font-bold mb-8 text-center">Jeux</h3>
+      <h3 class="text-3xl font-bold mb-8 text-center">{{ $t('stats.games') }}</h3>
       
       <div v-if="isLoading" class="text-center py-8">
         <p>{{ $t('games.loading') }}</p>
@@ -108,7 +108,7 @@
 
               <!-- Points -->
               <div class="text-center font-mono font-bold text-xs md:text-base">
-                {{ playerSerie.pointChart.toLocaleString() }}
+                {{ formatNumber(playerSerie.pointChart) }}
               </div>
 
               <!-- Charts - Hidden on mobile -->
@@ -142,6 +142,7 @@ const serieStore = useSerieStore()
 const { games, serie, latestScores, isLoading, isSerieLoading, isLatestScoresLoading } = storeToRefs(serieStore)
 const currentSerie = useState<Serie>('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
 const { t } = useI18n()
+const { formatNumber } = useFormatting()
 
 // Get leaderboard for current serie using composable (reactive to serie changes)
 const { rankings: leaderboard, pending: isLeaderboardLoading } = useSerieRanking(

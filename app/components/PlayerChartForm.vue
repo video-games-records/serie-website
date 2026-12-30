@@ -10,7 +10,7 @@
       </div>
       <div class="flex items-center space-x-2">
         <span v-if="chart.isProofVideoOnly" class="px-2 py-1 bg-yellow-500 bg-opacity-20 text-yellow-800 text-xs rounded">
-          Proof Required
+          {{ $t('chart.submit.proofRequired') }}
         </span>
       </div>
     </div>
@@ -50,13 +50,13 @@
 
       <!-- Platform Selection -->
       <div v-if="displayPlatform && game?.platforms && game.platforms.length > 1" class="space-y-2">
-        <label class="block text-sm font-medium">Platform</label>
+        <label class="block text-sm font-medium">{{ $t('chart.submit.platform') }}</label>
         <select 
           v-model="selectedPlatform"
           class="w-full px-3 py-2 border border-gray-400 rounded-lg bg-white text-gray-900 focus:border-accent focus:ring-1 focus:ring-accent"
           @change="handleInputChange"
         >
-          <option value="" class="text-gray-900">Select platform</option>
+          <option value="" class="text-gray-900">{{ $t('chart.submit.selectPlatform') }}</option>
           <option 
             v-for="platform in game.platforms" 
             :key="platform.id"
@@ -104,6 +104,7 @@ const emit = defineEmits<{
   submitted: [data: PlayerChart]
 }>()
 
+const { t } = useI18n()
 const { submitPlayerChart } = useScoreSubmission()
 
 // Local state
@@ -209,7 +210,7 @@ const submitScore = async () => {
       submitSuccess.value = false
     }
   } catch (error) {
-    submitMessage.value = error instanceof Error ? error.message : 'Erreur lors de la soumission'
+    submitMessage.value = error instanceof Error ? error.message : t('chart.list.submitError')
     submitSuccess.value = false
   } finally {
     isSubmitting.value = false

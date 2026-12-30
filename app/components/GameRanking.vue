@@ -60,7 +60,7 @@
 
             <!-- Chart Points -->
             <div class="text-center">
-              <span class="font-medium text-xs md:text-base">{{ playerGame.pointChart.toLocaleString() }}</span>
+              <span class="font-medium text-xs md:text-base">{{ formatNumber(playerGame.pointChart) }}</span>
             </div>
 
             <!-- Medals - Hidden on mobile -->
@@ -96,5 +96,6 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const { formatNumber } = useFormatting()
 const { rankings, totalItems, pending, error, refresh } = useGameRanking(props.gameId)
 </script>

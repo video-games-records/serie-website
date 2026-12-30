@@ -101,14 +101,7 @@ const { data: game, pending, error } = await useFetchApi<Game>(`/games/${gameId.
   }
 })
 
-// Helper function to format date
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-}
+const { formatDate } = useFormatting()
 
 // SEO géré par chaque page individuellement
 </script>

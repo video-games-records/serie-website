@@ -90,12 +90,17 @@
     "medals_bronze": "Bronze"
   },
   "meta": {
+    "player_description": "{player}'s profile on VideoGamesRecords. Rank: {rank}, points: {points}, records: {records}",
+    "player_og_description": "Discover {player}'s profile with their statistics, records and rankings.",
+    "player_default_description": "VideoGamesRecords player profile",
     "home_description": "Discover all {series} records. Check rankings, times and scores of the best players in the community.",
     "game_description": "Check all {game} records. Discover groups, records and rankings of the best players.",
     "group_description": "Explore {group} charts in {game}. Check rankings and records for each challenge.",
     "chart_description": "Rankings for {chart} chart in {group} from {game}. Discover the best scores and times from players."
   },
   "auth": {
+    "logout": "Logout",
+    "required": "You must be logged in",
     "login": "Login",
     "login_subtitle": "Sign in to your VideoGamesRecords account",
     "username": "Username",
@@ -113,6 +118,9 @@
     "og_description": "VideoGamesRecords login page for"
   },
   "player": {
+    "loading_stats": "Loading statistics...",
+    "website": "Website",
+    "profile": "Player profile",
     "loading": "Loading profile...",
     "error": "Error loading profile",
     "not_found": "Player not found",
@@ -136,6 +144,12 @@
     "presentation": "Presentation",
     "collection": "Collection"
   },
+  "group": {
+    "loading": "Loading group...",
+    "error": "Error loading group",
+    "not_found": "Group not found",
+    "no_charts": "No charts found for this group"
+  },
   "chart": {
     "loading": "Loading chart...",
     "error": "Error loading chart",
@@ -149,6 +163,7 @@
     "no_scores": "No scores for this chart",
     "not_found": "Chart not found",
     "submit": {
+      "proofRequired": "Proof required",
       "title": "Submit Score",
       "pageTitle": "Submit Score",
       "pageDescription": "Submit your score for this chart",
@@ -169,6 +184,7 @@
       }
     },
     "list": {
+      "submitSuccess": "Scores submitted successfully",
       "summary": {
         "progress": "{0} of {1} charts modified",
         "submitting": "Submitting...",

@@ -3,7 +3,7 @@
     <!-- Breadcrumb -->
     <div v-if="!isLoading && !error && gameData && chartData && groupData" class="mb-8">
       <nav class="flex items-center gap-2 text-sm">
-        <NuxtLink to="/" class="hover:text-accent">Accueil</NuxtLink>
+        <NuxtLink to="/" class="hover:text-accent">{{ $t('common.home') }}</NuxtLink>
         <span>›</span>
         <NuxtLink :to="`/game/${gameId}`" class="hover:text-accent">
           {{ gameData.name }}

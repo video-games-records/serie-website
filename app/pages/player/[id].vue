@@ -52,7 +52,7 @@
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                 </svg>
-                Website
+                {{ $t('player.website') }}
               </a>
               <a v-if="player.youtube" :href="player.youtube" target="_blank" class="social-link">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -178,6 +178,7 @@ const { data: playerSerieData, pending: playerSeriePending } = await useFetchApi
 const playerSerie = computed(() => playerSerieData.value)
 
 // Helper functions
+const { t } = useI18n()
 const { formatDate, formatNumber } = useFormatting()
 
 const hasSocialLinks = computed(() => {
@@ -186,24 +187,29 @@ const hasSocialLinks = computed(() => {
 
 // SEO
 useHead({
-  title: computed(() => player.value ? `${player.value.pseudo} - Profil Joueur` : 'Profil Joueur'),
+  title: computed(() => player.value ? `${player.value.pseudo} - ${t('player.profile')}` : t('player.profile')),
   meta: [
     {
       name: 'description',
       content: computed(() => player.value && playerSerie.value ? 
-        `Profil de ${player.value.pseudo} sur VideoGamesRecords. Rang: ${playerSerie.value.rank}, Points: ${formatNumber(playerSerie.value.pointChart)}, Records: ${playerSerie.value.nbChart}` :
-        'Profil joueur VideoGamesRecords'
+        t('meta.player_description', {
+          player: player.value.pseudo,
+          rank: playerSerie.value.rank,
+          points: formatNumber(playerSerie.value.pointChart),
+          records: playerSerie.value.nbChart
+        }) :
+        t('meta.player_default_description')
       )
     },
     {
       property: 'og:title',
-      content: computed(() => player.value ? `${player.value.pseudo} - Profil Joueur` : 'Profil Joueur')
+      content: computed(() => player.value ? `${player.value.pseudo} - ${t('player.profile')}` : t('player.profile'))
     },
     {
       property: 'og:description',
       content: computed(() => player.value ? 
-        `Découvrez le profil de ${player.value.pseudo} avec ses statistiques, records et classements.` :
-        'Profil joueur VideoGamesRecords'
+        t('meta.player_og_description', { player: player.value.pseudo }) :
+        t('meta.player_default_description')
       )
     },
     {

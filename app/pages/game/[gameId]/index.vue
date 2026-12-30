@@ -3,9 +3,9 @@
     <!-- Breadcrumb -->
     <div class="mb-8">
       <nav class="flex items-center gap-2 text-sm">
-        <NuxtLink to="/" class="hover:text-accent">Accueil</NuxtLink>
+        <NuxtLink to="/" class="hover:text-accent">{{ $t('common.home') }}</NuxtLink>
         <span>›</span>
-        <span style="color: var(--text-color);">{{ game?.name || 'Jeu' }}</span>
+        <span style="color: var(--text-color);">{{ game?.name || $t('common.game') }}</span>
       </nav>
     </div>
 

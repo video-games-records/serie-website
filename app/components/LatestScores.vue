@@ -40,7 +40,7 @@
                 {{ score.values[0]?.value }}
               </div>
               <div class="text-xs text-gray-500">
-                {{ formatDate(score.lastUpdate) }}
+                {{ formatDateTime(score.lastUpdate) }}
               </div>
             </div>
           </div>
@@ -60,13 +60,5 @@ interface Props {
 
 defineProps<Props>()
 
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-  })
-}
+const { formatDateTime } = useFormatting()
 </script>
