@@ -179,6 +179,11 @@
       "submitError": "Erreur lors de la soumission des scores"
     }
   },
+  "main_site": {
+    "title": "{series} n'est qu'une partie de l'aventure",
+    "description": "Retrouvez plus de 6 000 jeux et leurs classements mondiaux sur Video Games Records.",
+    "button": "Découvrir le site principal"
+  },
   "common": {
     "home": "Accueil",
     "game": "Jeu",

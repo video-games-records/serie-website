@@ -130,12 +130,6 @@
       </div>
     </section>
 
-    <!-- Racing Stripes Demo (Forza specific) -->
-    <section v-if="currentSerie?.subdomain === 'forza'" class="racing-stripes p-6 card mb-8">
-      <h3 class="text-2xl font-bold mb-4">Effet Racing Stripes (Thème Forza)</h3>
-      <p>Cette section démontre l'effet de bandes racing spécifique au thème Forza.</p>
-    </section>
-
   </div>
 </template>
 

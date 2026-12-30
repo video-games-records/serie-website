@@ -78,20 +78,6 @@ h1, h2, h3 {
   background-clip: text;
 }
 
-.racing-stripes {
-  position: relative;
-}
-
-.racing-stripes::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
-}
-
 /* Form inputs styling for Forza theme */
 input[type="text"], input[type="password"], input[type="email"] {
   background-color: var(--background-color) !important;

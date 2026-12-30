@@ -21,12 +21,23 @@
       <div class="container mx-auto relative z-10 p-6 flex flex-col justify-between h-[192px] md:h-[240px] lg:h-[288px]">
         <!-- Top Navigation -->
         <nav class="flex justify-between items-center">
-          <!-- Social Links (Left) -->
-          <SocialLinks 
-            :links="currentSerie?.links" 
-            variant="header" 
-            :icon-size="18"
-          />
+          <!-- Main site and social links (Left) -->
+          <div class="flex items-center space-x-1 sm:space-x-3">
+            <a
+              :href="mainSiteUrl"
+              class="text-sm font-semibold text-white hover:text-gray-300 transition-colors"
+              aria-label="Video Games Records"
+              data-umami-event="main-site-header"
+            >
+              <span class="sm:hidden">VGR</span>
+              <span class="hidden sm:inline">Video Games Records</span>
+            </a>
+            <SocialLinks 
+              :links="currentSerie?.links" 
+              variant="header" 
+              :icon-size="18"
+            />
+          </div>
           
           <!-- User Menu (Right) -->
           <div v-if="isAuthenticated" class="flex items-center space-x-3">
@@ -63,8 +74,9 @@
 
     <!-- Footer -->
     <footer class="mt-16 p-6 border-t border-gray-300">
-      <div class="container mx-auto text-center">
-        <p>&copy; 2025 Video Games Records - Propulsé par Nuxt.js avec thèmes dynamiques</p>
+      <div class="container mx-auto">
+        <MainSiteBanner :serie-name="getGameTitle()" />
+        <p class="mt-6 text-center">&copy; {{ new Date().getFullYear() }} Video Games Records</p>
       </div>
     </footer>
   </div>
@@ -76,6 +88,8 @@ import type { Serie } from '~/types/serie'
 
 const serieStore = useSerieStore()
 const currentSerie = useState<Serie>('currentSerie', () => ({ name: 'Mario Kart', id: 2 }))
+
+const { mainSiteUrl } = useMainSite()
 
 // Auth
 const { user, isAuthenticated, logout } = useAuth()

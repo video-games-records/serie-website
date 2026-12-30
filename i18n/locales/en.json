@@ -179,6 +179,11 @@
       "submitError": "Error submitting scores"
     }
   },
+  "main_site": {
+    "title": "{series} is only part of the adventure",
+    "description": "Discover over 6,000 games and their world rankings on Video Games Records.",
+    "button": "Visit the main site"
+  },
   "common": {
     "home": "Home",
     "game": "Game",
